@@ -9,6 +9,7 @@ partial class MainForm
     private System.Windows.Forms.Button btnStart;
     private System.Windows.Forms.Button btnStop;
     private System.Windows.Forms.Button btnClear;
+    private System.Windows.Forms.Button btnSave;
 
     protected override void Dispose(bool disposing)
     {
@@ -26,6 +27,7 @@ partial class MainForm
         this.btnStart = new System.Windows.Forms.Button();
         this.btnStop = new System.Windows.Forms.Button();
         this.btnClear = new System.Windows.Forms.Button();
+        this.btnSave = new System.Windows.Forms.Button();
         this.SuspendLayout();
         //
         // lblStatus
@@ -94,11 +96,24 @@ partial class MainForm
         this.btnClear.UseVisualStyleBackColor = true;
         this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
         //
+        // btnSave
+        //
+        this.btnSave.Anchor = System.Windows.Forms.AnchorStyles.Bottom
+            | System.Windows.Forms.AnchorStyles.Right;
+        this.btnSave.Location = new System.Drawing.Point(638, 500);
+        this.btnSave.Name = "btnSave";
+        this.btnSave.Size = new System.Drawing.Size(110, 30);
+        this.btnSave.TabIndex = 6;
+        this.btnSave.Text = ".txt Kaydet";
+        this.btnSave.UseVisualStyleBackColor = true;
+        this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
+        //
         // MainForm
         //
         this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
         this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
         this.ClientSize = new System.Drawing.Size(760, 542);
+        this.Controls.Add(this.btnSave);
         this.Controls.Add(this.btnClear);
         this.Controls.Add(this.btnStop);
         this.Controls.Add(this.btnStart);

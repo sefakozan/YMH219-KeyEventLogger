@@ -66,6 +66,40 @@ public partial class MainForm : Form
         logBox.Clear();
     }
 
+    private void btnSave_Click(object sender, EventArgs e)
+    {
+        if (_logger.TotalCount == 0)
+        {
+            MessageBox.Show("Kaydedilecek bir kayıt bulunmuyor.", "Bilgi",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+
+        using var dialog = new SaveFileDialog
+        {
+            Filter = "Metin dosyası (*.txt)|*.txt",
+            FileName = $"keylog_{DateTime.Now:yyyyMMdd_HHmmss}.txt"
+        };
+
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+        {
+            return;
+        }
+
+        try
+        {
+            _logger.SaveToFile(dialog.FileName);
+            MessageBox.Show("Kayıtlar başarıyla kaydedildi.", "Başarılı",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        catch (Exception ex)
+        {
+            // Dosya yazma hatası uygulamayı kapatmamalı; kullanıcıya bildirilmeli.
+            MessageBox.Show($"Dosya kaydedilemedi:\n{ex.Message}", "Hata",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
     // --- Arayüz güncellemeleri ---
 
     private void UpdateStatusUi()

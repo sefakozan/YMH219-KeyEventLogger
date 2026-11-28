@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace YMH219_KeyEventLogger;
 
 /// <summary>
@@ -41,5 +43,27 @@ public class KeyLogger
     public void Clear()
     {
         _records.Clear();
+    }
+
+    /// <summary>
+    /// Kayıtları belirtilen .txt dosyasına yazar. Dosya işlemi hataları
+    /// çağırana <see cref="IOException"/> olarak iletilir.
+    /// </summary>
+    public void SaveToFile(string path)
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine("YMH219 - Key Event Logger kayıtları");
+        sb.AppendLine($"Oluşturulma: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
+        sb.AppendLine($"Toplam olay: {TotalCount}");
+        sb.AppendLine(new string('-', 50));
+
+        foreach (KeyEventRecord record in _records)
+        {
+            sb.AppendLine(record.ToString());
+        }
+
+        // using ile StreamWriter kaynağı güvenli şekilde serbest bırakılır.
+        using var writer = new StreamWriter(path, append: false, Encoding.UTF8);
+        writer.Write(sb.ToString());
     }
 }
