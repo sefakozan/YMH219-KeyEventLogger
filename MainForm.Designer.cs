@@ -13,6 +13,12 @@ partial class MainForm
     private System.Windows.Forms.Button btnStop;
     private System.Windows.Forms.Button btnClear;
     private System.Windows.Forms.Button btnSave;
+    private System.Windows.Forms.Label lblFrom;
+    private System.Windows.Forms.DateTimePicker dtFrom;
+    private System.Windows.Forms.Label lblTo;
+    private System.Windows.Forms.DateTimePicker dtTo;
+    private System.Windows.Forms.Button btnFilter;
+    private System.Windows.Forms.Button btnShowAll;
 
     protected override void Dispose(bool disposing)
     {
@@ -34,6 +40,12 @@ partial class MainForm
         this.btnStop = new System.Windows.Forms.Button();
         this.btnClear = new System.Windows.Forms.Button();
         this.btnSave = new System.Windows.Forms.Button();
+        this.lblFrom = new System.Windows.Forms.Label();
+        this.dtFrom = new System.Windows.Forms.DateTimePicker();
+        this.lblTo = new System.Windows.Forms.Label();
+        this.dtTo = new System.Windows.Forms.DateTimePicker();
+        this.btnFilter = new System.Windows.Forms.Button();
+        this.btnShowAll = new System.Windows.Forms.Button();
         this.groupStats.SuspendLayout();
         this.SuspendLayout();
         //
@@ -112,7 +124,7 @@ partial class MainForm
         //
         this.btnStart.Anchor = System.Windows.Forms.AnchorStyles.Bottom
             | System.Windows.Forms.AnchorStyles.Left;
-        this.btnStart.Location = new System.Drawing.Point(12, 500);
+        this.btnStart.Location = new System.Drawing.Point(12, 538);
         this.btnStart.Name = "btnStart";
         this.btnStart.Size = new System.Drawing.Size(110, 30);
         this.btnStart.TabIndex = 3;
@@ -125,7 +137,7 @@ partial class MainForm
         this.btnStop.Anchor = System.Windows.Forms.AnchorStyles.Bottom
             | System.Windows.Forms.AnchorStyles.Left;
         this.btnStop.Enabled = false;
-        this.btnStop.Location = new System.Drawing.Point(128, 500);
+        this.btnStop.Location = new System.Drawing.Point(128, 538);
         this.btnStop.Name = "btnStop";
         this.btnStop.Size = new System.Drawing.Size(110, 30);
         this.btnStop.TabIndex = 4;
@@ -137,7 +149,7 @@ partial class MainForm
         //
         this.btnClear.Anchor = System.Windows.Forms.AnchorStyles.Bottom
             | System.Windows.Forms.AnchorStyles.Left;
-        this.btnClear.Location = new System.Drawing.Point(244, 500);
+        this.btnClear.Location = new System.Drawing.Point(244, 538);
         this.btnClear.Name = "btnClear";
         this.btnClear.Size = new System.Drawing.Size(110, 30);
         this.btnClear.TabIndex = 5;
@@ -149,7 +161,7 @@ partial class MainForm
         //
         this.btnSave.Anchor = System.Windows.Forms.AnchorStyles.Bottom
             | System.Windows.Forms.AnchorStyles.Right;
-        this.btnSave.Location = new System.Drawing.Point(638, 500);
+        this.btnSave.Location = new System.Drawing.Point(638, 538);
         this.btnSave.Name = "btnSave";
         this.btnSave.Size = new System.Drawing.Size(110, 30);
         this.btnSave.TabIndex = 6;
@@ -157,11 +169,85 @@ partial class MainForm
         this.btnSave.UseVisualStyleBackColor = true;
         this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
         //
+        // lblFrom
+        //
+        this.lblFrom.Anchor = System.Windows.Forms.AnchorStyles.Bottom
+            | System.Windows.Forms.AnchorStyles.Left;
+        this.lblFrom.Location = new System.Drawing.Point(12, 504);
+        this.lblFrom.Name = "lblFrom";
+        this.lblFrom.Size = new System.Drawing.Size(62, 20);
+        this.lblFrom.TabIndex = 7;
+        this.lblFrom.Text = "Başlangıç:";
+        //
+        // dtFrom
+        //
+        this.dtFrom.Anchor = System.Windows.Forms.AnchorStyles.Bottom
+            | System.Windows.Forms.AnchorStyles.Left;
+        this.dtFrom.CustomFormat = "dd.MM.yyyy HH:mm:ss";
+        this.dtFrom.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+        this.dtFrom.Location = new System.Drawing.Point(76, 500);
+        this.dtFrom.Name = "dtFrom";
+        this.dtFrom.ShowUpDown = true;
+        this.dtFrom.Size = new System.Drawing.Size(160, 23);
+        this.dtFrom.TabIndex = 8;
+        //
+        // lblTo
+        //
+        this.lblTo.Anchor = System.Windows.Forms.AnchorStyles.Bottom
+            | System.Windows.Forms.AnchorStyles.Left;
+        this.lblTo.Location = new System.Drawing.Point(246, 504);
+        this.lblTo.Name = "lblTo";
+        this.lblTo.Size = new System.Drawing.Size(40, 20);
+        this.lblTo.TabIndex = 9;
+        this.lblTo.Text = "Bitiş:";
+        //
+        // dtTo
+        //
+        this.dtTo.Anchor = System.Windows.Forms.AnchorStyles.Bottom
+            | System.Windows.Forms.AnchorStyles.Left;
+        this.dtTo.CustomFormat = "dd.MM.yyyy HH:mm:ss";
+        this.dtTo.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+        this.dtTo.Location = new System.Drawing.Point(288, 500);
+        this.dtTo.Name = "dtTo";
+        this.dtTo.ShowUpDown = true;
+        this.dtTo.Size = new System.Drawing.Size(160, 23);
+        this.dtTo.TabIndex = 10;
+        //
+        // btnFilter
+        //
+        this.btnFilter.Anchor = System.Windows.Forms.AnchorStyles.Bottom
+            | System.Windows.Forms.AnchorStyles.Left;
+        this.btnFilter.Location = new System.Drawing.Point(458, 498);
+        this.btnFilter.Name = "btnFilter";
+        this.btnFilter.Size = new System.Drawing.Size(80, 27);
+        this.btnFilter.TabIndex = 11;
+        this.btnFilter.Text = "Filtrele";
+        this.btnFilter.UseVisualStyleBackColor = true;
+        this.btnFilter.Click += new System.EventHandler(this.btnFilter_Click);
+        //
+        // btnShowAll
+        //
+        this.btnShowAll.Anchor = System.Windows.Forms.AnchorStyles.Bottom
+            | System.Windows.Forms.AnchorStyles.Left;
+        this.btnShowAll.Location = new System.Drawing.Point(544, 498);
+        this.btnShowAll.Name = "btnShowAll";
+        this.btnShowAll.Size = new System.Drawing.Size(110, 27);
+        this.btnShowAll.TabIndex = 12;
+        this.btnShowAll.Text = "Tümünü Göster";
+        this.btnShowAll.UseVisualStyleBackColor = true;
+        this.btnShowAll.Click += new System.EventHandler(this.btnShowAll_Click);
+        //
         // MainForm
         //
         this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
         this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-        this.ClientSize = new System.Drawing.Size(760, 542);
+        this.ClientSize = new System.Drawing.Size(760, 580);
+        this.Controls.Add(this.btnShowAll);
+        this.Controls.Add(this.btnFilter);
+        this.Controls.Add(this.dtTo);
+        this.Controls.Add(this.lblTo);
+        this.Controls.Add(this.dtFrom);
+        this.Controls.Add(this.lblFrom);
         this.Controls.Add(this.btnSave);
         this.Controls.Add(this.btnClear);
         this.Controls.Add(this.btnStop);
@@ -170,7 +256,7 @@ partial class MainForm
         this.Controls.Add(this.logBox);
         this.Controls.Add(this.lblStatus);
         this.KeyPreview = true;
-        this.MinimumSize = new System.Drawing.Size(640, 400);
+        this.MinimumSize = new System.Drawing.Size(680, 440);
         this.Name = "MainForm";
         this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
         this.Text = "YMH219 · Key Event Logger";

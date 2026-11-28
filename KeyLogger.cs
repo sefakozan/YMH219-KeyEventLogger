@@ -49,6 +49,13 @@ public class KeyLogger
     public IEnumerable<KeyValuePair<string, int>> TopKeys(int count) =>
         _frequency.OrderByDescending(p => p.Value).Take(count);
 
+    /// <summary>
+    /// Belirtilen tarih/saat aralığındaki (uçlar dahil) kayıtları döndürür
+    /// (isteğe bağlı geliştirme).
+    /// </summary>
+    public IReadOnlyList<KeyEventRecord> Filter(DateTime from, DateTime to) =>
+        _records.Where(r => r.Time >= from && r.Time <= to).ToList();
+
     /// <summary>Tüm kayıtları ve istatistikleri temizler.</summary>
     public void Clear()
     {

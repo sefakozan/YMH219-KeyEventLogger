@@ -15,11 +15,18 @@ public partial class MainForm : Form
 {
     private readonly KeyLogger _logger = new();
 
+    /// <summary>Ekranda tarih/saat filtresi uygulanmış bir görünüm var mı?</summary>
+    private bool _filterActive;
+
     public MainForm()
     {
         InitializeComponent();
         UpdateStatusUi();
         RefreshStats();
+
+        // Filtre varsayılan olarak bugünün tamamını kapsar.
+        dtFrom.Value = DateTime.Today;
+        dtTo.Value = DateTime.Today.AddDays(1).AddSeconds(-1);
     }
 
     // --- Klavye olayları (yalnızca form odaktayken tetiklenir) ---
@@ -44,7 +51,11 @@ public partial class MainForm : Form
             return; // Kayıt kapalı.
         }
 
-        logBox.AppendText(record + Environment.NewLine);
+        // Filtreli görünümdeyken yeni kayıtlar listeye eklenmez (arka planda kaydedilmeye devam eder).
+        if (!_filterActive)
+        {
+            logBox.AppendText(record + Environment.NewLine);
+        }
         if (eventType == "KeyDown")
         {
             RefreshStats();
@@ -86,6 +97,7 @@ public partial class MainForm : Form
     {
         _logger.Clear();
         logBox.Clear();
+        _filterActive = false;
         RefreshStats();
     }
 
@@ -120,6 +132,41 @@ public partial class MainForm : Form
             // Dosya yazma hatası uygulamayı kapatmamalı; kullanıcıya bildirilmeli.
             MessageBox.Show($"Dosya kaydedilemedi:\n{ex.Message}", "Hata",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    // --- Tarih/saat aralığına göre filtreleme (isteğe bağlı geliştirme) ---
+
+    private void btnFilter_Click(object sender, EventArgs e)
+    {
+        DateTime from = dtFrom.Value;
+        DateTime to = dtTo.Value;
+        if (from > to)
+        {
+            MessageBox.Show("Başlangıç zamanı bitiş zamanından sonra olamaz.", "Uyarı",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        IReadOnlyList<KeyEventRecord> matches = _logger.Filter(from, to);
+        _filterActive = true;
+
+        logBox.Clear();
+        logBox.AppendText($"--- Filtre: {from:dd.MM.yyyy HH:mm:ss} - {to:dd.MM.yyyy HH:mm:ss} " +
+                          $"({matches.Count} kayıt) ---{Environment.NewLine}");
+        foreach (KeyEventRecord record in matches)
+        {
+            logBox.AppendText(record + Environment.NewLine);
+        }
+    }
+
+    private void btnShowAll_Click(object sender, EventArgs e)
+    {
+        _filterActive = false;
+        logBox.Clear();
+        foreach (KeyEventRecord record in _logger.Records)
+        {
+            logBox.AppendText(record + Environment.NewLine);
         }
     }
 
