@@ -38,7 +38,7 @@ public partial class MainForm : Form
 
     private void LogKeyEvent(KeyEventArgs e, string eventType)
     {
-        KeyEventRecord? record = _logger.Record(e.KeyCode.ToString(), eventType);
+        KeyEventRecord? record = _logger.Record(DescribeKey(e), eventType);
         if (record is null)
         {
             return; // Kayıt kapalı.
@@ -49,6 +49,23 @@ public partial class MainForm : Form
         {
             RefreshStats();
         }
+    }
+
+    /// <summary>Basılan tuşu değiştirici tuşlarla (Ctrl/Shift/Alt) birlikte okunur hale getirir.</summary>
+    private static string DescribeKey(KeyEventArgs e)
+    {
+        var parts = new List<string>();
+        if (e.Control) parts.Add("Ctrl");
+        if (e.Shift) parts.Add("Shift");
+        if (e.Alt) parts.Add("Alt");
+
+        // Değiştirici tuşların kendisi ayrıca listelenmesin.
+        if (e.KeyCode is not (Keys.ControlKey or Keys.ShiftKey or Keys.Menu))
+        {
+            parts.Add(e.KeyCode.ToString());
+        }
+
+        return string.Join(" + ", parts);
     }
 
     // --- Buton olayları ---
