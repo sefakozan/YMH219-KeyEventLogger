@@ -6,6 +6,9 @@ partial class MainForm
 
     private System.Windows.Forms.Label lblStatus;
     private System.Windows.Forms.RichTextBox logBox;
+    private System.Windows.Forms.GroupBox groupStats;
+    private System.Windows.Forms.Label lblTotal;
+    private System.Windows.Forms.ListBox lstStats;
     private System.Windows.Forms.Button btnStart;
     private System.Windows.Forms.Button btnStop;
     private System.Windows.Forms.Button btnClear;
@@ -24,10 +27,14 @@ partial class MainForm
     {
         this.lblStatus = new System.Windows.Forms.Label();
         this.logBox = new System.Windows.Forms.RichTextBox();
+        this.groupStats = new System.Windows.Forms.GroupBox();
+        this.lblTotal = new System.Windows.Forms.Label();
+        this.lstStats = new System.Windows.Forms.ListBox();
         this.btnStart = new System.Windows.Forms.Button();
         this.btnStop = new System.Windows.Forms.Button();
         this.btnClear = new System.Windows.Forms.Button();
         this.btnSave = new System.Windows.Forms.Button();
+        this.groupStats.SuspendLayout();
         this.SuspendLayout();
         //
         // lblStatus
@@ -54,10 +61,52 @@ partial class MainForm
         this.logBox.Location = new System.Drawing.Point(12, 48);
         this.logBox.Name = "logBox";
         this.logBox.ReadOnly = true;
-        this.logBox.Size = new System.Drawing.Size(736, 440);
+        this.logBox.Size = new System.Drawing.Size(520, 440);
         this.logBox.TabIndex = 1;
         this.logBox.TabStop = false;
         this.logBox.Text = "";
+        //
+        // groupStats
+        //
+        this.groupStats.Anchor = System.Windows.Forms.AnchorStyles.Top
+            | System.Windows.Forms.AnchorStyles.Bottom
+            | System.Windows.Forms.AnchorStyles.Right;
+        this.groupStats.Controls.Add(this.lblTotal);
+        this.groupStats.Controls.Add(this.lstStats);
+        this.groupStats.Location = new System.Drawing.Point(544, 48);
+        this.groupStats.Name = "groupStats";
+        this.groupStats.Size = new System.Drawing.Size(204, 440);
+        this.groupStats.TabIndex = 2;
+        this.groupStats.TabStop = false;
+        this.groupStats.Text = "İstatistik";
+        //
+        // lblTotal
+        //
+        this.lblTotal.Anchor = System.Windows.Forms.AnchorStyles.Top
+            | System.Windows.Forms.AnchorStyles.Left
+            | System.Windows.Forms.AnchorStyles.Right;
+        this.lblTotal.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
+        this.lblTotal.Location = new System.Drawing.Point(12, 24);
+        this.lblTotal.Name = "lblTotal";
+        this.lblTotal.Size = new System.Drawing.Size(180, 22);
+        this.lblTotal.TabIndex = 0;
+        this.lblTotal.Text = "Toplam tuş: 0";
+        //
+        // lstStats
+        //
+        this.lstStats.Anchor = System.Windows.Forms.AnchorStyles.Top
+            | System.Windows.Forms.AnchorStyles.Bottom
+            | System.Windows.Forms.AnchorStyles.Left
+            | System.Windows.Forms.AnchorStyles.Right;
+        this.lstStats.Font = new System.Drawing.Font("Consolas", 9.75F);
+        this.lstStats.FormattingEnabled = true;
+        this.lstStats.IntegralHeight = false;
+        this.lstStats.ItemHeight = 16;
+        this.lstStats.Location = new System.Drawing.Point(12, 52);
+        this.lstStats.Name = "lstStats";
+        this.lstStats.Size = new System.Drawing.Size(180, 376);
+        this.lstStats.TabIndex = 1;
+        this.lstStats.TabStop = false;
         //
         // btnStart
         //
@@ -117,6 +166,7 @@ partial class MainForm
         this.Controls.Add(this.btnClear);
         this.Controls.Add(this.btnStop);
         this.Controls.Add(this.btnStart);
+        this.Controls.Add(this.groupStats);
         this.Controls.Add(this.logBox);
         this.Controls.Add(this.lblStatus);
         this.KeyPreview = true;
@@ -124,6 +174,7 @@ partial class MainForm
         this.Name = "MainForm";
         this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
         this.Text = "YMH219 · Key Event Logger";
+        this.groupStats.ResumeLayout(false);
         this.ResumeLayout(false);
     }
 }

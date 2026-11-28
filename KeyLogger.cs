@@ -3,12 +3,13 @@ using System.Text;
 namespace YMH219_KeyEventLogger;
 
 /// <summary>
-/// Klavye olaylarının kaydını ve sayacını tutan nesne tabanlı çekirdek.
+/// Klavye olaylarının kaydını, sayaçlarını ve istatistiğini tutan nesne tabanlı çekirdek.
 /// Arayüzden bağımsızdır; yalnızca form aktifken çağrılır (bkz. MainForm).
 /// </summary>
 public class KeyLogger
 {
     private readonly List<KeyEventRecord> _records = new();
+    private readonly Dictionary<string, int> _frequency = new();
 
     /// <summary>Kayıt aktif mi?</summary>
     public bool IsRecording { get; private set; }
@@ -36,13 +37,23 @@ public class KeyLogger
         var record = new KeyEventRecord(DateTime.Now, keyName, eventType);
         _records.Add(record);
 
+        // İstatistik yalnızca tuşa basma (KeyDown) olaylarından üretilir.
+        if (eventType == "KeyDown")
+        {
+            _frequency[keyName] = _frequency.GetValueOrDefault(keyName) + 1;
+        }
         return record;
     }
+
+    /// <summary>En sık basılan ilk <paramref name="count"/> tuşu döndürür.</summary>
+    public IEnumerable<KeyValuePair<string, int>> TopKeys(int count) =>
+        _frequency.OrderByDescending(p => p.Value).Take(count);
 
     /// <summary>Tüm kayıtları ve istatistikleri temizler.</summary>
     public void Clear()
     {
         _records.Clear();
+        _frequency.Clear();
     }
 
     /// <summary>

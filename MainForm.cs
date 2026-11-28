@@ -19,6 +19,7 @@ public partial class MainForm : Form
     {
         InitializeComponent();
         UpdateStatusUi();
+        RefreshStats();
     }
 
     // --- Klavye olayları (yalnızca form odaktayken tetiklenir) ---
@@ -44,6 +45,10 @@ public partial class MainForm : Form
         }
 
         logBox.AppendText(record + Environment.NewLine);
+        if (eventType == "KeyDown")
+        {
+            RefreshStats();
+        }
     }
 
     // --- Buton olayları ---
@@ -64,6 +69,7 @@ public partial class MainForm : Form
     {
         _logger.Clear();
         logBox.Clear();
+        RefreshStats();
     }
 
     private void btnSave_Click(object sender, EventArgs e)
@@ -119,5 +125,19 @@ public partial class MainForm : Form
 
         btnStart.Enabled = !_logger.IsRecording;
         btnStop.Enabled = _logger.IsRecording;
+    }
+
+    private void RefreshStats()
+    {
+        lblTotal.Text = $"Toplam tuş: {_logger.TotalCount}";
+
+        lstStats.BeginUpdate();
+        lstStats.Items.Clear();
+        lstStats.Items.Add("En sık tuşlar:");
+        foreach (KeyValuePair<string, int> pair in _logger.TopKeys(10))
+        {
+            lstStats.Items.Add($"{pair.Key,-14}{pair.Value}");
+        }
+        lstStats.EndUpdate();
     }
 }
