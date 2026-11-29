@@ -1,11 +1,13 @@
-# YMH219 · Key Event Logger (Eğitsel)
+# Key Event Logger — Eğitsel Klavye Olay Kaydedici
+
+**YMH219 Nesne Tabanlı Programlama  ·  2. Ödev  ·  C# / .NET 8  ·  Windows Forms**
 
 Nesne Tabanlı Programlama (YMH 219) dersi ek uygulama ödevi (2. Ödev) kapsamında
 geliştirilmiş, Windows Forms tabanlı eğitsel bir klavye olay kaydedicisidir.
 Uygulama, **yalnızca kendi penceresi odaktayken** basılan tuşların adını ve zaman
 bilgisini gösterir; isteğe bağlı olarak kayıtları `.txt` dosyasına yazar.
 
-## ⚠️ Kapsam ve Güvenlik Sınırı
+## Kapsam ve Güvenlik Sınırı
 
 Bu uygulama **gerçek bir sistem keylogger'ı değildir** ve föydeki güvenlik sınırına
 uygun olarak tasarlanmıştır:
@@ -17,14 +19,14 @@ uygun olarak tasarlanmıştır:
   kayıtları ağ üzerinden gönderme **yapmaz**. Kayıt yalnızca kullanıcı isterse
   yerel bir `.txt` dosyasına yazılır.
 
-## Kullanılan Teknoloji / NuGet Paketleri
+## Kullanılan Teknolojiler ve NuGet Paketleri
 
 - C# / .NET 8 (`net8.0-windows`)
 - Windows Forms
 - `System.IO` (StreamWriter) dosya işlemleri
 - Ek NuGet paketi kullanılmamıştır.
 
-## Kurulum ve Çalıştırma Adımları
+## Kurulum ve Çalıştırma
 
 1. `YMH219-KeyEventLogger.csproj` dosyasını Visual Studio 2022 ile açın.
 2. .NET 8 SDK yüklü olmalıdır.
@@ -34,7 +36,7 @@ uygun olarak tasarlanmıştır:
 dotnet run --project YMH219-KeyEventLogger.csproj
 ```
 
-## Uygulamanın Temel Özellikleri
+## Temel Özellikler
 
 - Pencere aktifken basılan tuşun adı ve zaman bilgisi `RichTextBox` üzerinde
   `[yyyy-MM-dd HH:mm:ss.fff] KeyDown  A` biçiminde listelenir.
@@ -44,7 +46,7 @@ dotnet run --project YMH219-KeyEventLogger.csproj
 - Üst kısımdaki renkli gösterge kayıt durumunu (AKTİF / DURDURULDU) net gösterir.
 - Hatalar (ör. dosya yazılamaması) uygulamayı kapatmadan kullanıcıya bildirilir.
 
-### İsteğe Bağlı Geliştirmeler (eklendi)
+### İsteğe Bağlı Geliştirmeler
 
 - Toplam tuş sayısı gösterilir.
 - En sık kullanılan tuşların istatistiği (ilk 10) sağ panelde listelenir.
@@ -66,7 +68,7 @@ dotnet run --project YMH219-KeyEventLogger.csproj
 |---|---|
 | ![Kayıt aktif](screenshots/kayit-aktif.png) | ![Kayıtlar](screenshots/log.png) |
 
-## Bilinen Sınırlamalar / Geliştirme Notları
+## Bilinen Sınırlamalar ve Geliştirme Notları
 
 - Yalnızca form odaktayken olay yakalandığı için uygulama arka plandayken
   kayıt yapılmaz (tasarım gereği).
