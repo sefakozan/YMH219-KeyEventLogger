@@ -7,7 +7,7 @@ geliştirilmiş, Windows Forms tabanlı eğitsel bir klavye olay kaydedicisidir.
 Uygulama, **yalnızca kendi penceresi odaktayken** basılan tuşların adını ve zaman
 bilgisini gösterir; isteğe bağlı olarak kayıtları `.txt` dosyasına yazar.
 
-## Kapsam ve Güvenlik Sınırı
+## ⚠️ Kapsam ve Güvenlik Sınırı
 
 Bu uygulama **gerçek bir sistem keylogger'ı değildir** ve föydeki güvenlik sınırına
 uygun olarak tasarlanmıştır:
