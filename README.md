@@ -1,6 +1,6 @@
 # YMH219 · Key Event Logger (Eğitsel)
 
-Nesne Tabanlı Programlama (YMH 219) dersi ek uygulama ödevi (4. Ödev) kapsamında
+Nesne Tabanlı Programlama (YMH 219) dersi ek uygulama ödevi (2. Ödev) kapsamında
 geliştirilmiş, Windows Forms tabanlı eğitsel bir klavye olay kaydedicisidir.
 Uygulama, **yalnızca kendi penceresi odaktayken** basılan tuşların adını ve zaman
 bilgisini gösterir; isteğe bağlı olarak kayıtları `.txt` dosyasına yazar.
