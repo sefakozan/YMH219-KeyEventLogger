@@ -62,9 +62,9 @@ dotnet run --project YMH219-KeyEventLogger.csproj
 
 ## Ekran Görüntüleri
 
-| Kayıt aktif | İstatistik paneli |
+| Kayıt aktif | Kayıtlar (.txt) |
 |---|---|
-| ![Kayıt aktif](screenshots/kayit-aktif.png) | ![İstatistik paneli](screenshots/istatistik.png) |
+| ![Kayıt aktif](screenshots/kayit-aktif.png) | ![Kayıtlar](screenshots/log.png) |
 
 ## Bilinen Sınırlamalar / Geliştirme Notları
 
